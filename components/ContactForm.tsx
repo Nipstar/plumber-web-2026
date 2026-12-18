@@ -4,8 +4,8 @@ import { useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import TradeTypeField, { TRADE_OPTIONS } from '@/components/TradeTypeField';
 import { PACKAGE_LABELS } from '@/lib/pricing';
-
-const DEFAULT_WEBHOOK = 'https://antekauto.app.n8n.cloud/webhook-test/plumber-web';
+import { sendLead } from '@/lib/lead';
+import TurnstileField from '@/components/TurnstileField';
 
 export default function ContactForm() {
   const router = useRouter();
@@ -17,6 +17,9 @@ export default function ContactForm() {
   const [status, setStatus] = useState<'idle' | 'loading' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
   const [tradeError, setTradeError] = useState('');
+  const [token, setToken] = useState('');
+  const [consent, setConsent] = useState(false);
+  const [resetKey, setResetKey] = useState(0);
   const [formData, setFormData] = useState({
     name: '',
     tradeType: '',
@@ -50,31 +53,28 @@ export default function ContactForm() {
       return;
     }
 
+    if (!token) {
+      setStatus('error');
+      setErrorMessage('The security check has not finished. Wait a moment and try again.');
+      return;
+    }
+
     setStatus('loading');
     setErrorMessage('');
     setTradeError('');
 
     try {
-      const webhookUrl = process.env.NEXT_PUBLIC_FORM_WEBHOOK || DEFAULT_WEBHOOK;
-
-      const res = await fetch(webhookUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          form_type: 'quote',
-          name: formData.name,
-          trade_type: formData.tradeType,
-          business_name: formData.businessName,
-          phone: formData.phone,
-          email: formData.email,
-          package: packageSlug || null,
-          package_label: packageLabel || null,
-          source: typeof window !== 'undefined' ? window.location.href : '',
-          referrer: typeof document !== 'undefined' ? document.referrer || null : null,
-        }),
+      await sendLead({
+        name: formData.name,
+        business: formData.businessName,
+        phone: formData.phone,
+        email: formData.email,
+        need: formData.tradeType,
+        message: packageLabel ? `Package: ${packageLabel}` : '',
+        package: packageSlug,
+        website: formData.website,
+        token,
       });
-
-      if (!res.ok) throw new Error('Failed to send message.');
 
       window.dataLayer?.push({
         event: 'lead_form_submit',
@@ -94,6 +94,8 @@ export default function ContactForm() {
       setStatus('error');
       const msg = err instanceof Error ? err.message : 'Something went wrong. Please try again.';
       setErrorMessage(msg);
+      setToken('');
+      setResetKey(k => k + 1);
     }
   };
 
@@ -139,6 +141,13 @@ export default function ContactForm() {
           <label htmlFor="email" className="block text-sm font-medium text-navy-card mb-1">Email</label>
           <input required type="email" id="email" name="email" value={formData.email} onChange={handleChange} className="w-full px-4 py-3 rounded-lg border border-slate-blue/20 bg-light-gray focus:outline-none focus:ring-2 focus:ring-amber focus:border-transparent transition-all" />
         </div>
+
+        <label className="flex items-start gap-3 text-sm text-slate-blue">
+          <input required type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} className="mt-1 w-4 h-4" />
+          <span>I agree to be contacted about my enquiry. <a href="/privacy-policy/" className="underline">Privacy policy</a></span>
+        </label>
+
+        <TurnstileField onToken={setToken} resetKey={resetKey} />
 
         <button
           type="submit"
