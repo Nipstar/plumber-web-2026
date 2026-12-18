@@ -3,14 +3,17 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import TradeTypeField, { TRADE_OPTIONS } from '@/components/TradeTypeField';
-
-const DEFAULT_WEBHOOK = 'https://antekauto.app.n8n.cloud/webhook-test/plumber-web';
+import { sendLead } from '@/lib/lead';
+import TurnstileField from '@/components/TurnstileField';
 
 export default function AuditForm() {
   const router = useRouter();
   const [status, setStatus] = useState<'idle' | 'loading' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
   const [tradeError, setTradeError] = useState('');
+  const [token, setToken] = useState('');
+  const [consent, setConsent] = useState(false);
+  const [resetKey, setResetKey] = useState(0);
   const [formData, setFormData] = useState({
     name: '',
     tradeType: '',
@@ -45,29 +48,25 @@ export default function AuditForm() {
       return;
     }
 
+    if (!token) {
+      setStatus('error');
+      setErrorMessage('The security check has not finished. Wait a moment and try again.');
+      return;
+    }
+
     setStatus('loading');
     setErrorMessage('');
     setTradeError('');
 
     try {
-      const webhookUrl = process.env.NEXT_PUBLIC_FORM_WEBHOOK || DEFAULT_WEBHOOK;
-
-      const res = await fetch(webhookUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          form_type: 'audit',
-          name: formData.name,
-          trade_type: formData.tradeType,
-          siteUrl: formData.siteUrl,
-          email: formData.email,
-          chatOptIn: formData.chatOptIn,
-          source: typeof window !== 'undefined' ? window.location.href : '',
-          referrer: typeof document !== 'undefined' ? document.referrer || null : null,
-        }),
+      await sendLead({
+        name: formData.name,
+        email: formData.email,
+        need: 'Free website audit',
+        message: `Trade: ${formData.tradeType}\nWebsite: ${formData.siteUrl}\nAlso wants a chat about a new build: ${formData.chatOptIn ? 'yes' : 'no'}`,
+        website: formData.website,
+        token,
       });
-
-      if (!res.ok) throw new Error('Failed to send. Please try again.');
 
       window.dataLayer?.push({
         event: 'lead_form_submit',
@@ -85,6 +84,8 @@ export default function AuditForm() {
       setStatus('error');
       const msg = err instanceof Error ? err.message : 'Something went wrong. Please try again.';
       setErrorMessage(msg);
+      setToken('');
+      setResetKey(k => k + 1);
     }
   };
 
@@ -124,6 +125,13 @@ export default function AuditForm() {
           <input type="checkbox" id="chatOptIn" name="chatOptIn" checked={formData.chatOptIn} onChange={handleChange} className="mt-1 w-4 h-4 text-amber border-slate-blue/30 rounded focus:ring-amber" />
           <span className="text-sm text-slate-blue">Also send me a quick chat about a new build</span>
         </label>
+
+        <label className="flex items-start gap-3 text-sm text-slate-blue">
+          <input required type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} className="mt-1 w-4 h-4" />
+          <span>I agree to be contacted about my enquiry. <a href="/privacy-policy/" className="underline">Privacy policy</a></span>
+        </label>
+
+        <TurnstileField onToken={setToken} resetKey={resetKey} />
 
         <button
           type="submit"
