@@ -14,7 +14,7 @@ export default function TermsPage() {
       <div className="py-24 bg-navy-dark text-white border-b border-slate-blue/20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl md:text-5xl font-display font-bold mb-6">Terms of Business</h1>
-          <p className="text-light-gray/80">Last updated: 2 November 2026</p>
+          <p className="text-light-gray/80">Last updated: 22 December 2026</p>
         </div>
       </div>
 
@@ -68,7 +68,7 @@ export default function TermsPage() {
           <section>
             <h2 className="text-2xl font-display font-bold text-navy-dark mb-4">6. Intellectual Property</h2>
             <p className="text-slate-blue leading-relaxed">
-              For monthly packages, after completion of the minimum six-month subscription term, you own the website design and content we create for you, fully transferable to any hosting provider with no lock-in. Before the six-month minimum, the website remains hosted and managed by us. We retain the right to display the work in our portfolio unless you request otherwise in writing. Third-party assets (stock images, fonts, plugins) remain subject to their respective licences.
+              For monthly packages, after completion of the minimum 12-month subscription term, you own the website design and content we create for you, fully transferable to any hosting provider with no lock-in. Before the 12-month minimum, the website remains hosted and managed by us. We retain the right to display the work in our portfolio unless you request otherwise in writing. Third-party assets (stock images, fonts, plugins) remain subject to their respective licences.
             </p>
             <p className="text-slate-blue leading-relaxed">
               For one-off website builds, you own the website design and content we create for you once we have received your final payment.
@@ -88,11 +88,12 @@ export default function TermsPage() {
           <section>
             <h2 className="text-2xl font-display font-bold text-navy-dark mb-4">8. Minimum Term and Cancellation</h2>
             <ul className="list-disc pl-6 space-y-2 text-slate-blue">
-              <li>All monthly website packages have a minimum six-month subscription term from the date of launch.</li>
+              <li>All monthly website packages have a minimum 12-month subscription term from the date of launch.</li>
+              <li>If you signed up before 22 December 2026, your original six-month minimum term still applies, including when ownership transfers to you.</li>
               <li>One-off builds have no minimum term.</li>
-              <li>After the six-month minimum, you may cancel with 30 days' written notice at any time.</li>
+              <li>After the minimum term, you may cancel with 30 days' written notice at any time.</li>
               <li>Upon cancellation after the minimum term, ownership transfers to you and we provide all website files, domain, and assist with migration if requested.</li>
-              <li>Cancellation during the first six months ends the service but ownership does not transfer; the site and domain remain with us.</li>
+              <li>Cancellation during the minimum term ends the service but ownership does not transfer; the site and domain remain with us.</li>
               <li>No refunds are given for partial months or unused services.</li>
               <li>AI add-on setup fees are non-refundable once the service has been configured.</li>
             </ul>

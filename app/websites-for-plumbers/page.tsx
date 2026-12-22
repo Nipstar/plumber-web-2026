@@ -251,7 +251,7 @@ export default function WebsitesForPlumbersPage() {
             </li>
           </ul>
           <p className="text-slate-blue leading-relaxed">
-            No setup fees on website packages. Six-month minimum term, then full ownership transfers and
+            No setup fees on website packages. 12-month minimum term, then full ownership transfers and
             you can cancel any time with 30 days notice. Full breakdown:{' '}
             <Link href="/plumber-website-design-packages/" className="text-amber hover:underline">
               plumber website packages

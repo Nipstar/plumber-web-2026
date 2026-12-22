@@ -12,8 +12,8 @@ const cells: Record<NonNullable<TrustBarProps['variant']>, Array<{ title: string
   service: [
     { title: 'UK-only agency', sub: 'Hampshire based' },
     { title: 'From £79/month', sub: 'No setup fee' },
-    { title: 'Fully transferable', sub: 'You own your site. No lock-in.' },
-    { title: '30-day notice', sub: 'Cancel any time' },
+    { title: 'Fully transferable', sub: 'You own your site after 12 months' },
+    { title: '30-day notice', sub: 'After your first 12 months' },
   ],
   location: [
     { title: 'Local schema built in', sub: 'Structured data for Google Map Pack' },

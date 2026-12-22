@@ -72,8 +72,8 @@ const pricingPackages = [
 const packageFaqs = [
   { q: 'Are there setup fees?', a: 'No setup fee on our monthly packages. One-off builds are a fixed price. AI add-ons have a one-off setup fee to cover the bespoke training.' },
   { q: 'Can I upgrade my package?', a: 'Yes, at any time. We can seamlessly scale you out of Apprentice into Journeyman or Master as you grow.' },
-  { q: 'Is there a minimum term?', a: 'Yes, six months from launch. This covers our build costs and gives your local SEO time to start ranking. After six months you own the site and can cancel any time with 30 days notice.' },
-  { q: 'What if I want to cancel?', a: 'Minimum term is six months. After that, give us 30 days written notice and we hand over the full website, domain, and files. No long tie-ins beyond the initial six-month period.' },
+  { q: 'Is there a minimum term?', a: 'Yes, 12 months from launch. This covers our build costs and gives your local SEO time to start ranking. After 12 months you own the site and can cancel any time with 30 days notice.' },
+  { q: 'What if I want to cancel?', a: 'Minimum term is 12 months. After that, give us 30 days written notice and we hand over the full website, domain, and files. There is no further tie-in after the first 12 months.' },
   { q: 'Do you offer one-off builds?', a: "Yes. Our Starter Build is £600 for 5 pages, and our Core Build is £995 for up to 8 pages. You pay once and own the site. You'll pay for your own hosting and domain, and ongoing SEO isn't included." },
   { q: 'What are the AI add-ons?', a: 'The AI Chatbot and AI Voice Agent are managed services. We train AI on your specific business rules to capture leads and book appointments automatically.' },
 ];
@@ -82,8 +82,8 @@ const oneOffComparison = [
   { row: 'Price', monthly: 'From £79/month', oneOff: '£600 or £995, paid once' },
   { row: 'Hosting and domain', monthly: 'Included', oneOff: 'You pay for these yourself' },
   { row: 'Ongoing local SEO', monthly: 'Depends on package', oneOff: 'Not included' },
-  { row: 'Minimum term', monthly: '6 months', oneOff: 'None' },
-  { row: 'Ownership', monthly: 'Yours after 6 months', oneOff: 'Yours once the final payment clears' },
+  { row: 'Minimum term', monthly: '12 months', oneOff: 'None' },
+  { row: 'Ownership', monthly: 'Yours after 12 months', oneOff: 'Yours once the final payment clears' },
 ];
 
 export default function PackagesPage() {

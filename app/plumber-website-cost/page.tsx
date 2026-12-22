@@ -67,7 +67,7 @@ const faqItems = [
   { question: 'What is the cheapest plumber website?', answer: "Our cheapest monthly option is Apprentice at £79 per month, including hosting, SSL, local SEO and a free domain. If you'd rather pay once, our Starter Build is £600, and you pay for your own hosting and domain." },
   { question: 'Is a £79/month website worth it compared to a one-off build?', answer: "For most plumbers, yes. A monthly plan includes hosting, security and SEO maintenance, and those costs add up on a one-off build. If you're happy to manage the running costs yourself, our one-off builds start at £600." },
   { question: 'What hidden costs should I watch for with other agencies?', answer: 'Common hidden costs include inflated hosting fees after year one, per-page editing charges, lock-in contracts that prevent migration, premium charges for SSL or backups, and hidden GBP management fees. Our pricing is transparent and fully inclusive.' },
-  { question: 'Can I cancel my plumber website package?', answer: "Yes, after the six-month minimum term. Give us 30 days' written notice and we'll provide all the website files and help with migration." }
+  { question: 'Can I cancel my plumber website package?', answer: "Yes, after the 12-month minimum term. Give us 30 days' written notice and we'll provide all the website files and help with migration." }
 ];
 
 export default function CostPage() {
@@ -281,7 +281,7 @@ export default function CostPage() {
         <div className="space-y-6 mb-16">
           {[
             { h: 'Hosting mark-up after year one', b: 'A £10/month hosting cost billed to you at £40/month once you are locked in. Always ask for written hosting cost for years 2, 3, and 5.' },
-            { h: 'Lock-in contracts', b: 'Some agencies own your domain, hosting, and code — making it impossible to leave without rebuilding. Your contract should say the site is transferable at any time.' },
+            { h: 'Lock-in contracts', b: 'Some agencies own your domain, hosting, and code — making it impossible to leave without rebuilding. Your contract should say exactly when the site becomes yours and that you can move it to any host.' },
             { h: 'Per-page content charges', b: 'Want to update your services page? That will be £50. Add a new area? £150. Pages should be editable within a reasonable monthly support allowance.' },
             { h: 'Premium SSL and backup fees', b: 'SSL and daily backups should be included. If they are billed separately, the agency is padding margin.' },
             { h: 'GBP management as an add-on', b: 'Google Business Profile management is core to local SEO for plumbers. If an agency charges an extra £200/month for it, compare against packages that include it (Journeyman and Master here do).' },
@@ -313,7 +313,7 @@ export default function CostPage() {
           Here&rsquo;s the honest trade-off. A website isn&rsquo;t finished on launch day. Hosting, security, updates and local SEO become your job, unless you pay for help when you need it. If you&rsquo;d rather not think about that, a monthly package is the better fit.
         </p>
         <p className="text-lg text-slate-blue mb-4 leading-relaxed">
-          On a monthly package, you own the site after the six-month minimum term. Give us 30 days&rsquo; notice after that and we&rsquo;ll hand over all the files.
+          On a monthly package, you own the site after the 12-month minimum term. Give us 30 days&rsquo; notice after that and we&rsquo;ll hand over all the files.
         </p>
         <p className="text-lg text-slate-blue mb-16 leading-relaxed">
           <Link href="/plumber-website-design-packages/#one-off-builds" className="text-amber font-bold hover:underline">See the one-off builds on our packages page →</Link>
