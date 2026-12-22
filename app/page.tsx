@@ -415,7 +415,7 @@ export default function Home() {
                   src="/images/app_mockup.webp" 
                   alt="AI Chatbot booking interface on mobile"
                   width={400}
-                  height={800}
+                  height={400}
                   className="w-full h-auto"
                 />
               </div>

@@ -34,6 +34,15 @@ export default function PayOncePanel() {
               </Link>
             </div>
           ))}
+          <div className="sm:col-span-2 flex flex-col sm:flex-row items-center justify-between gap-4 bg-navy-dark rounded-2xl shadow-md p-6 text-center sm:text-left">
+            <div>
+              <h4 className="text-xl font-display font-bold text-white mb-1">Need more?</h4>
+              <p className="text-sm text-white/70">More pages or something different? Tell us what you need and we&rsquo;ll price it up.</p>
+            </div>
+            <Link href="/contact/" className="w-full sm:w-auto flex-shrink-0 py-3 px-6 rounded-xl bg-amber text-navy-dark font-bold text-center shadow-md hover:bg-white transition-all">
+              Contact us for a quote
+            </Link>
+          </div>
         </div>
       </div>
     </div>
