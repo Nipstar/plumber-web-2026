@@ -8,7 +8,7 @@ import { pageMeta } from '@/lib/seo';
 
 export const metadata = pageMeta({
   title: 'SEO for Plumbers UK | Done-for-You Plumber SEO Service',
-  description: 'SEO for plumbers, done for you. On-page optimisation, Google Business Profile management, citations and reviews, built into our Journeyman and Master packages.',
+  description: 'SEO for plumbers, done for you. On-page optimisation, Google Business Profile management, citations and reviews. See packages or get a quote.',
   path: '/seo-for-plumbers/',
 });
 
