@@ -1,7 +1,19 @@
+'use client';
+
+import { useRef, type MouseEvent } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 
 export default function Nav() {
+  const menuToggle = useRef<HTMLInputElement>(null);
+
+  // The nav stays mounted between pages, so close the menu when a link is tapped.
+  const closeOnLinkClick = (e: MouseEvent<HTMLDivElement>) => {
+    if (menuToggle.current && (e.target as HTMLElement).closest('a')) {
+      menuToggle.current.checked = false;
+    }
+  };
+
   return (
     <nav className="sticky top-0 z-50 bg-navy-dark text-white border-b border-slate-blue/20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -11,7 +23,7 @@ export default function Nav() {
               <Image src="/images/logo.webp" alt="PlumberWebDesign.co.uk" width={200} height={48} className="h-12 w-auto" />
             </Link>
           </div>
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden lg:flex items-center space-x-8">
             <Link href="/" className="text-sm font-medium hover:text-amber transition-colors duration-150">Home</Link>
             
             <div className="relative group">
@@ -32,25 +44,24 @@ export default function Nav() {
             <Link href="/free-audit/" className="text-sm font-medium text-amber hover:text-white transition-colors duration-150">Free Audit</Link>
             <Link href="/contact/" className="text-sm font-medium hover:text-amber transition-colors duration-150">Contact</Link>
           </div>
-          <div className="hidden md:flex items-center">
+          <div className="flex items-center gap-4">
             <a 
               href="tel:+442394331134"
-              className="bg-amber text-navy-dark px-6 py-2.5 rounded-full font-semibold uppercase tracking-wide text-sm hover:bg-white transition-colors duration-150 shadow-md"
+              className="hidden md:inline-block whitespace-nowrap bg-amber text-navy-dark px-6 py-2.5 rounded-full font-semibold uppercase tracking-wide text-sm hover:bg-white transition-colors duration-150 shadow-md"
             >
               +44 23 9433 1134
             </a>
-          </div>
 
-          <div className="md:hidden flex items-center">
+          <div className="lg:hidden flex items-center">
             {/* Mobile menu toggle button using a checkbox trick entirely with CSS classes in React */}
             <label htmlFor="mobile-menu-toggle" className="cursor-pointer p-2 text-white" aria-label="Open navigation menu">
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
               </svg>
             </label>
-            <input type="checkbox" id="mobile-menu-toggle" className="hidden peer" />
+            <input ref={menuToggle} type="checkbox" id="mobile-menu-toggle" className="hidden peer" />
             
-            <div className="fixed inset-0 bg-navy-dark z-40 hidden peer-checked:block pt-20 px-6 overflow-y-auto">
+            <div onClick={closeOnLinkClick} className="fixed inset-0 bg-navy-dark z-40 hidden peer-checked:block pt-20 px-6 pb-24 overflow-y-auto">
               <div className="flex justify-end absolute top-6 right-6">
                 <label htmlFor="mobile-menu-toggle" className="cursor-pointer p-2 text-white" aria-label="Close navigation menu">
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -77,6 +88,7 @@ export default function Nav() {
                 </a>
               </div>
             </div>
+          </div>
           </div>
         </div>
       </div>
