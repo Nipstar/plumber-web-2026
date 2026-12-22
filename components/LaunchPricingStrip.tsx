@@ -48,7 +48,7 @@ export default function LaunchPricingStrip() {
         >
           {/* Desktop copy */}
           <span className="hidden sm:inline">
-            LAUNCH PRICING · <span className="text-amber font-bold">£79/mo</span> locked-in for first 12 months · Until 31 January 2027 · 4 of 10 founding slots left{' '}
+            LAUNCH PRICING · <span className="text-amber font-bold">£79/mo</span> locked-in for first 12 months · 4 of 10 founding slots left{' '}
             <span className="text-amber">→</span>
           </span>
           {/* Mobile copy */}
