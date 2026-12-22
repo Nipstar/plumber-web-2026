@@ -191,7 +191,11 @@ export default function BlogPost() {
 
           <h2 className="text-2xl font-display font-bold text-navy-dark">Ads vs SEO — pick the right mix</h2>
           <p className="text-slate-blue leading-relaxed">
-            Google Ads is a tap you turn on and off. Local SEO is a compounding asset. Most growing
+            Google Ads is a tap you turn on and off.{' '}
+            <Link href="/blog/what-is-local-seo-plumber-guide/" className="text-amber hover:underline">
+              Local SEO for a plumbing business
+            </Link>{' '}
+            is a compounding asset. Most growing
             plumbers run both in parallel: ads provide immediate cash flow while SEO matures. Once
             organic rankings hit page 1 for primary queries (typically month 6-12), ad spend can drop
             and ROAS climbs because some of the same demand starts converting via free organic clicks

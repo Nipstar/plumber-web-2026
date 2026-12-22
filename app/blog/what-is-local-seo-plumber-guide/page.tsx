@@ -107,7 +107,11 @@ export default function BlogPost() {
           <p className="text-slate-blue leading-relaxed">
             For a plumber, general SEO is irrelevant. You are not competing with Wikipedia. You are
             competing with the other six plumbers in your service area. Local SEO is the one that
-            matters.
+            matters. If you would rather have it done for you, see our{' '}
+            <Link href="/seo-for-plumbers/" className="text-amber hover:underline">
+              SEO for plumbers service
+            </Link>
+            .
           </p>
 
           <h2 className="text-2xl font-display font-bold text-navy-dark">The three pillars of local ranking</h2>

@@ -11,8 +11,8 @@ import WhyNewStudio from '@/components/WhyNewStudio';
 import { pageMeta } from '@/lib/seo';
 
 export const metadata = pageMeta({
-  title: 'Web Design for Plumbers UK | Plumber Websites £79/mo',
-  description: 'Specialist web design for plumbers across the UK. Mobile-first, SEO-ready websites built to win jobs. Founder-led from Andover. £79/mo launch price.',
+  title: 'Web Design for Plumbers | Websites That Win Jobs, From £79/mo',
+  description: 'Web design for UK plumbers that turns searches into booked jobs. Mobile-first, SEO-ready sites from £79/mo, founder-led, no agency waffle. See examples and packages.',
   path: '/',
 });
 
@@ -327,7 +327,7 @@ export default function Home() {
             <div className="bg-light-gray p-8 rounded-2xl border border-slate-blue/10 text-left hover:shadow-lg transition-all">
               <div className="w-12 h-12 bg-navy-card text-white rounded-full flex items-center justify-center font-bold text-xl mb-6 shadow-md">1</div>
               <h3 className="text-xl font-bold text-navy-dark mb-3">Invisible on Google</h3>
-              <p className="text-slate-blue">If you're not in the top 3 spots or the map pack, competitors capture the call.</p>
+              <p className="text-slate-blue">If you're not in the top 3 spots or the map pack, competitors capture the call. See our guide to <Link href="/blog/what-is-local-seo-plumber-guide/" className="font-semibold text-navy-dark underline hover:text-amber">local SEO for plumbers</Link>.</p>
             </div>
             <div className="bg-light-gray p-8 rounded-2xl border border-slate-blue/10 text-left hover:shadow-lg transition-all">
               <div className="w-12 h-12 bg-navy-card text-white rounded-full flex items-center justify-center font-bold text-xl mb-6 shadow-md">2</div>

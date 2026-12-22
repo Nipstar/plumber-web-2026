@@ -88,7 +88,11 @@ export default function BlogPost() {
                 official ranking documentation
               </a>{' '}
               confirms that relevance, distance, and prominence determine Map Pack position — and your GBP is
-              where you control all three.
+              where you control all three. Your profile is one part of a wider picture, covered in our guide to{' '}
+              <Link href="/blog/what-is-local-seo-plumber-guide/" className="text-amber hover:underline">
+                how local SEO works for plumbers
+              </Link>
+              .
             </p>
           </div>
 

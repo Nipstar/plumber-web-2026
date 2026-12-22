@@ -7,8 +7,8 @@ import VerticalConversionHero from '@/components/VerticalConversionHero';
 import { pageMeta } from '@/lib/seo';
 
 export const metadata = pageMeta({
-  title: 'SEO for Plumbers UK | Local SEO for Plumbing Businesses',
-  description: 'Local SEO for UK plumbers. Get found when customers search "plumber near me". Google Business Profile management, citations, and on-page optimisation.',
+  title: 'SEO for Plumbers UK | Done-for-You Plumber SEO Service',
+  description: 'SEO for plumbers, done for you. On-page optimisation, Google Business Profile management, citations and reviews, built into our Journeyman and Master packages.',
   path: '/seo-for-plumbers/',
 });
 
@@ -21,7 +21,7 @@ export default function SeoPage() {
     "logo": "https://www.plumberwebdesign.co.uk/images/logo.webp",
     "telephone": "+442394331134",
     "email": "hello@plumberwebdesign.co.uk",
-    "description": "Local SEO services for UK plumbers. Google Business Profile management, citation building, review strategy, and on-page optimisation.",
+    "description": "SEO services for UK plumbers. Google Business Profile management, citation building, review strategy, and on-page optimisation.",
     "address": { "@type": "PostalAddress", "addressCountry": "GB" },
     "areaServed": { "@type": "Country", "name": "United Kingdom" },
     "priceRange": "££",
@@ -50,7 +50,7 @@ export default function SeoPage() {
       <SchemaScript schema={faqSchema} />
       <Breadcrumbs items={[{ label: 'SEO for Plumbers', href: '/seo-for-plumbers/' }]} />
       <VerticalConversionHero
-        vertical="Local SEO"
+        vertical="Plumber SEO"
         headline="SEO for Plumbers That Wins the Local Map Pack"
         subhead="Rankings are only useful if you rank where customers search. We focus on the Map Pack and 'emergency plumber [town]' queries that actually convert into booked jobs."
         painPoints={[
@@ -63,16 +63,22 @@ export default function SeoPage() {
         demoThumb="/portfolio/emergency.webp"
       />
 
+      <GoogleReviews />
+
       <div className="py-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="prose prose-lg prose-slate max-w-none">
-            <h2 className="text-3xl font-display font-bold text-navy-dark mb-6">Why Local SEO matters for plumbers</h2>
+            <h2 className="text-3xl font-display font-bold text-navy-dark mb-6">Why SEO matters for plumbers</h2>
             <p className="text-slate-blue mb-8">
               When a pipe bursts or a boiler stops firing in the middle of winter, people don't ask their neighbours for a recommendation anymore. They pull out their phones and search for "plumber near me" or "emergency plumber [City]".
             </p>
             <p className="text-slate-blue mb-12">
-              If your business isn't showing up in the top 3 spots of the Google Map Pack, or on the first page of organic results, you are invisible to your most urgent, high-paying customers. Local SEO is the process of proving to Google that you are the most relevant, reliable, and closest solution to the customer's problem.
+              If your business isn't showing up in the top 3 spots of the Google Map Pack, or on the first page of organic results, you are invisible to your most urgent, high-paying customers. Local SEO is the process of proving to Google that you are the most relevant, reliable, and closest solution to the customer's problem. If you want the background first, read our guide to{' '}
+              <Link href="/blog/what-is-local-seo-plumber-guide/" className="text-amber hover:underline">
+                what local SEO is and how it works
+              </Link>
+              .
             </p>
 
             <div className="bg-white p-8 rounded-2xl shadow-xl border border-slate-blue/10 mb-12">
@@ -125,9 +131,14 @@ export default function SeoPage() {
               <p className="text-navy-dark/80 mb-6">
                 Our <strong>Journeyman</strong> and <strong>Master</strong> website packages include our advanced local SEO setups right out of the box, combining your high-converting website build with the sustained traffic generation you need to grow.
               </p>
-              <Link href="/plumber-website-design-packages/" className="inline-block bg-navy-dark text-white font-bold text-lg px-8 py-4 rounded-xl shadow hover:bg-navy-card transition-all">
-                View Packages with SEO
-              </Link>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <Link href="/plumber-website-design-packages/" className="inline-block bg-navy-dark text-white font-bold text-lg px-8 py-4 rounded-xl shadow hover:bg-navy-card transition-all">
+                  View Packages with SEO
+                </Link>
+                <Link href="/contact/" className="inline-block border-2 border-navy-dark text-navy-dark font-bold text-lg px-8 py-4 rounded-xl hover:bg-navy-dark hover:text-white transition-all">
+                  Get a Free Quote
+                </Link>
+              </div>
             </div>
 
             <RelatedLinks keys={['home', 'packages', 'cost', 'blogGBP', 'blogRank', 'gas']} />
@@ -135,7 +146,6 @@ export default function SeoPage() {
 
         </div>
       </div>
-      <GoogleReviews />
     </div>
   );
 }
