@@ -3,12 +3,13 @@ import ContactForm from '@/components/ContactForm';
 import GoogleReviews from '@/components/GoogleReviews';
 import SchemaScript from '@/components/SchemaScript';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata = {
-  title: { absolute: 'Get a Free Plumber Website Quote · UK Only' },
+export const metadata = pageMeta({
+  title: 'Get a Free Plumber Website Quote · UK Only',
   description: 'Tell Andy about your plumbing business. Free quote within one working day. Launch pricing £79/mo locked-in. No hard sell.',
-  alternates: { canonical: 'https://www.plumberwebdesign.co.uk/contact/' },
-};
+  path: '/contact/',
+});
 
 const schema = {
   "@context": "https://schema.org",

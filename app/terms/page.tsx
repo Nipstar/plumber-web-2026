@@ -1,10 +1,11 @@
 import Breadcrumbs from '@/components/Breadcrumbs';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata = {
-  title: { absolute: 'Terms of Business | PlumberWebDesign.co.uk' },
+export const metadata = pageMeta({
+  title: 'Terms of Business | PlumberWebDesign.co.uk',
   description: 'Terms of business for PlumberWebDesign.co.uk. Outlines our service agreement, payment terms, intellectual property, and cancellation policy.',
-  alternates: { canonical: 'https://www.plumberwebdesign.co.uk/terms/' },
-};
+  path: '/terms/',
+});
 
 export default function TermsPage() {
   return (

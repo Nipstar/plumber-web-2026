@@ -4,15 +4,13 @@ import SchemaScript from '@/components/SchemaScript';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import AuthorBio, { AUTHOR, authorPersonSchema } from '@/components/AuthorBio';
 import RelatedLinks from '@/components/RelatedLinks';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata = {
-  title: { absolute: 'The 2026 Plumber SEO Checklist (UK)' },
-  description:
-    'The complete UK plumber SEO checklist for 2026 — 37 items across technical, on-page, local, and content SEO. Free, no signup, ranked by impact and effort.',
-  alternates: {
-    canonical: 'https://www.plumberwebdesign.co.uk/blog/plumber-seo-checklist-2026/',
-  },
-};
+export const metadata = pageMeta({
+  title: 'The 2026 Plumber SEO Checklist (UK)',
+  description: 'The complete UK plumber SEO checklist for 2026 — 37 items across technical, on-page, local, and content SEO. Free, no signup, ranked by impact and effort.',
+  path: '/blog/plumber-seo-checklist-2026/',
+});
 
 export default function BlogPost() {
   const schema = {

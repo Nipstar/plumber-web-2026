@@ -1,15 +1,15 @@
-import type { Metadata } from 'next';
 import GoogleReviews from '@/components/GoogleReviews';
 import Link from 'next/link';
 import Image from 'next/image';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import SchemaScript from '@/components/SchemaScript';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: { absolute: 'About Andy Norman · Plumber Web Design UK' },
+export const metadata = pageMeta({
+  title: 'About Andy Norman · Plumber Web Design UK',
   description: 'Plumber Web Design is run by Andy Norman from Andover. 30+ years in field service, now building websites for UK plumbers, heating and gas engineers.',
-  alternates: { canonical: 'https://www.plumberwebdesign.co.uk/about/' },
-};
+  path: '/about/',
+});
 
 const personSchema = {
   '@context': 'https://schema.org',

@@ -4,16 +4,13 @@ import SchemaScript from '@/components/SchemaScript';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import AuthorBio, { AUTHOR, authorPersonSchema } from '@/components/AuthorBio';
 import RelatedLinks from '@/components/RelatedLinks';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata = {
-  title: { absolute: 'Best Website Builder for UK Plumbers (2026 Comparison)' },
-  description:
-    'Wix vs Squarespace vs WordPress vs managed builds for UK plumbers. Real comparison of cost, SEO, speed, and ease across 6 options. No affiliate spin.',
-  alternates: {
-    canonical:
-      'https://www.plumberwebdesign.co.uk/blog/best-website-builder-for-plumbers-uk/',
-  },
-};
+export const metadata = pageMeta({
+  title: 'Best Website Builder for UK Plumbers (2026 Comparison)',
+  description: 'Wix vs Squarespace vs WordPress vs managed builds for UK plumbers. Real comparison of cost, SEO, speed, and ease across 6 options. No affiliate spin.',
+  path: '/blog/best-website-builder-for-plumbers-uk/',
+});
 
 export default function BlogPost() {
   const schema = {

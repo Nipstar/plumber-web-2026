@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata = {
-  title: { absolute: 'Plumber Web Design Blog | SEO Tips for UK Plumbers' },
+export const metadata = pageMeta({
+  title: 'Plumber Web Design Blog | SEO Tips for UK Plumbers',
   description: 'Web design and local SEO advice for UK plumbers, gas engineers, and heating engineers. Practical tips to rank on Google and win more jobs from organic search.',
-  alternates: { canonical: 'https://www.plumberwebdesign.co.uk/blog/' },
-};
+  path: '/blog/',
+});
 
 const posts = [
   {

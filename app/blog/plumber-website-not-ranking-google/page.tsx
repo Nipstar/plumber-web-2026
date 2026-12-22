@@ -4,12 +4,13 @@ import SchemaScript from '@/components/SchemaScript';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import AuthorBio, { AUTHOR, authorPersonSchema } from '@/components/AuthorBio';
 import RelatedLinks from '@/components/RelatedLinks';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata = {
-  title: { absolute: "Why Your Plumber Website Isn't Ranking | PlumberWebDesign" },
+export const metadata = pageMeta({
+  title: "Why Your Plumber Website Isn't Ranking | PlumberWebDesign",
   description: "Not seeing your plumber website on page one? Six common local SEO mistakes plumbers make and the quick wins you can implement today to start ranking on Google.",
-  alternates: { canonical: 'https://www.plumberwebdesign.co.uk/blog/plumber-website-not-ranking-google/' },
-};
+  path: '/blog/plumber-website-not-ranking-google/',
+});
 
 export default function BlogPost() {
   const schema = {

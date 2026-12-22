@@ -4,15 +4,13 @@ import SchemaScript from '@/components/SchemaScript';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import AuthorBio, { AUTHOR, authorPersonSchema } from '@/components/AuthorBio';
 import RelatedLinks from '@/components/RelatedLinks';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata = {
-  title: { absolute: 'UK Plumber Website Examples — What Works in 2026' },
-  description:
-    'Plumber website examples from UK plumbing businesses ranking on page 1 of Google. What they share, what to copy, and what to avoid.',
-  alternates: {
-    canonical: 'https://www.plumberwebdesign.co.uk/blog/plumber-website-examples-uk/',
-  },
-};
+export const metadata = pageMeta({
+  title: 'UK Plumber Website Examples — What Works in 2026',
+  description: 'Plumber website examples from UK plumbing businesses ranking on page 1 of Google. What they share, what to copy, and what to avoid.',
+  path: '/blog/plumber-website-examples-uk/',
+});
 
 export default function BlogPost() {
   const schema = {

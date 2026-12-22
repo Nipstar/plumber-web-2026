@@ -4,16 +4,13 @@ import SchemaScript from '@/components/SchemaScript';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import AuthorBio, { AUTHOR, authorPersonSchema } from '@/components/AuthorBio';
 import RelatedLinks from '@/components/RelatedLinks';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata = {
-  title: { absolute: 'How Much Should a Plumber Spend on Marketing? (UK 2026)' },
-  description:
-    'UK plumber marketing spend benchmarks for 2026 — typical % of revenue, channel breakdown, and ROI by tactic. Real numbers, no fluff.',
-  alternates: {
-    canonical:
-      'https://www.plumberwebdesign.co.uk/blog/how-much-should-plumber-spend-on-marketing/',
-  },
-};
+export const metadata = pageMeta({
+  title: 'How Much Should a Plumber Spend on Marketing? (UK 2026)',
+  description: 'UK plumber marketing spend benchmarks for 2026 — typical % of revenue, channel breakdown, and ROI by tactic. Real numbers, no fluff.',
+  path: '/blog/how-much-should-plumber-spend-on-marketing/',
+});
 
 export default function BlogPost() {
   const schema = {

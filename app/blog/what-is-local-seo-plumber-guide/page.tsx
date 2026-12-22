@@ -4,15 +4,13 @@ import SchemaScript from '@/components/SchemaScript';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import AuthorBio, { AUTHOR, authorPersonSchema } from '@/components/AuthorBio';
 import RelatedLinks from '@/components/RelatedLinks';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata = {
-  title: { absolute: "What is Local SEO? A UK Plumber's Guide (2026)" },
-  description:
-    'What is local SEO? Plain-English UK plumber guide — how Map Pack rankings work, what NAP means, how to measure progress, and what to expect month-by-month.',
-  alternates: {
-    canonical: 'https://www.plumberwebdesign.co.uk/blog/what-is-local-seo-plumber-guide/',
-  },
-};
+export const metadata = pageMeta({
+  title: "What is Local SEO? A UK Plumber's Guide (2026)",
+  description: 'What is local SEO? Plain-English UK plumber guide — how Map Pack rankings work, what NAP means, how to measure progress, and what to expect month-by-month.',
+  path: '/blog/what-is-local-seo-plumber-guide/',
+});
 
 export default function BlogPost() {
   const schema = {

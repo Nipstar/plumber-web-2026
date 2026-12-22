@@ -1,10 +1,11 @@
 import Breadcrumbs from '@/components/Breadcrumbs';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata = {
-  title: { absolute: 'Privacy Policy | PlumberWebDesign.co.uk' },
+export const metadata = pageMeta({
+  title: 'Privacy Policy | PlumberWebDesign.co.uk',
   description: 'Privacy policy for PlumberWebDesign.co.uk. How we collect, use, and protect your personal data when you use our website and services.',
-  alternates: { canonical: 'https://www.plumberwebdesign.co.uk/privacy-policy/' },
-};
+  path: '/privacy-policy/',
+});
 
 export default function PrivacyPolicyPage() {
   return (

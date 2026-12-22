@@ -6,7 +6,7 @@ export const AUTHOR = {
   jobTitle: 'Founder',
   bio: 'Andrew founded PlumberWebDesign.co.uk after a decade building websites and local SEO campaigns for UK trades businesses. He writes about plumber marketing, local search, and what actually moves the needle for service-area businesses on Google.',
   url: 'https://www.plumberwebdesign.co.uk/about/andrew-norman/',
-  image: 'https://www.plumberwebdesign.co.uk/images/andrew-norman.jpg',
+  image: 'https://www.plumberwebdesign.co.uk/andy-norman.webp',
   linkedin: 'https://www.linkedin.com/in/andrew-norman-plumberwebdesign/',
   knowsAbout: [
     'Web design for plumbers',

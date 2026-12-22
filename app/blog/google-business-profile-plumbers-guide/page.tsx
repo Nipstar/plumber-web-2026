@@ -4,12 +4,13 @@ import SchemaScript from '@/components/SchemaScript';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import AuthorBio, { AUTHOR, authorPersonSchema } from '@/components/AuthorBio';
 import RelatedLinks from '@/components/RelatedLinks';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata = {
-  title: { absolute: 'Google Business Profile for Plumbers: Complete Setup Guide' },
+export const metadata = pageMeta({
+  title: 'Google Business Profile for Plumbers: Complete Setup Guide',
   description: "Your Google Business Profile matters more than your website for local map pack rankings. Step-by-step guide to set it up correctly and dominate local search.",
-  alternates: { canonical: 'https://www.plumberwebdesign.co.uk/blog/google-business-profile-plumbers-guide/' },
-};
+  path: '/blog/google-business-profile-plumbers-guide/',
+});
 
 export default function BlogPost() {
   const schema = {

@@ -1,14 +1,14 @@
-import type { Metadata } from 'next';
 import GoogleReviews from '@/components/GoogleReviews';
 import AuditForm from './AuditForm';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import SchemaScript from '@/components/SchemaScript';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: { absolute: 'Free Plumber Website Audit · Loom Within 48 Hours' },
+export const metadata = pageMeta({
+  title: 'Free Plumber Website Audit · Loom Within 48 Hours',
   description: 'Send us your current plumber website. We will record a 10-minute Loom with honest, specific feedback. No sales pitch, no card needed. UK only.',
-  alternates: { canonical: 'https://www.plumberwebdesign.co.uk/free-audit/' },
-};
+  path: '/free-audit/',
+});
 
 const auditSchema = {
   '@context': 'https://schema.org',

@@ -109,21 +109,11 @@ export default function CostPage() {
     ]
   };
 
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.plumberwebdesign.co.uk/" },
-      { "@type": "ListItem", "position": 2, "name": "Plumber Website Cost", "item": "https://www.plumberwebdesign.co.uk/plumber-website-cost/" }
-    ]
-  };
-
   return (
     <div className="bg-light-gray min-h-screen">
       <SchemaScript schema={articleSchema} />
       <SchemaScript schema={faqSchema} />
       <SchemaScript schema={aggregateOfferSchema} />
-      <SchemaScript schema={breadcrumbSchema} />
       <Breadcrumbs items={[{ label: 'Plumber Website Cost', href: '/plumber-website-cost/' }]} />
 
       <div className="py-24 bg-navy-dark text-white border-b border-slate-blue/20">

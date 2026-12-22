@@ -4,6 +4,7 @@ import SchemaScript from '@/components/SchemaScript';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import RelatedLinks from '@/components/RelatedLinks';
 import VerticalConversionHero from '@/components/VerticalConversionHero';
+import FaqAccordion from '@/components/FaqAccordion';
 import { pageMeta } from '@/lib/seo';
 
 export const metadata = pageMeta({
@@ -11,6 +12,14 @@ export const metadata = pageMeta({
   description: 'SEO for plumbers, done for you. On-page optimisation, Google Business Profile management, citations and reviews. See packages or get a quote.',
   path: '/seo-for-plumbers/',
 });
+
+const faqItems = [
+  { question: "What is SEO for plumbers?", answer: "SEO for plumbers is local search engine optimisation tailored to UK plumbing businesses. It combines on-page optimisation of location and service pages, Google Business Profile management, NAP citation building across UK trade directories, review acquisition, and schema markup. The goal is to rank in the Google Map Pack and organic results for 'plumber near me' and 'boiler repair [city]' queries." },
+  { question: "How long does plumber SEO take to work?", answer: "Local rankings for smaller towns and specific neighbourhoods typically take 3-6 months. Competitive city-wide queries like 'plumber London' take 9-18 months. Long-tail service-plus-location queries (boiler repair Stockport, emergency plumber Cosham) usually rank faster than broad terms because they have lower competition." },
+  { question: "Do I need SEO if I already have Google Business Profile?", answer: "Yes. GBP rules the Map Pack but cannot rank for service-specific or commercial queries below the map. Combining a well-optimised GBP with website SEO captures both Map Pack and organic blue-link traffic." },
+  { question: "What is included in your plumber SEO service?", answer: "On-page optimisation of location and service landing pages with LocalBusiness JSON-LD schema, NAP citation building across UK directories (Yell, Checkatrade, FreeIndex, TrustATrader, local council directories), full Google Business Profile setup and weekly posting, review acquisition strategy, and ongoing technical SEO monitoring." },
+  { question: "Is SEO better than Google Ads for plumbers?", answer: "Different jobs. Google Ads and Local Services Ads deliver calls immediately but stop the moment budget runs out. SEO takes 3-6 months to ramp but each ranked page generates free clicks indefinitely. Most growing plumbers run both — paid for immediate fill, organic for compounding ROI over 12-24 months." },
+];
 
 export default function SeoPage() {
   const schema = {
@@ -35,13 +44,11 @@ export default function SeoPage() {
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": [
-      { "@type": "Question", "name": "What is SEO for plumbers?", "acceptedAnswer": { "@type": "Answer", "text": "SEO for plumbers is local search engine optimisation tailored to UK plumbing businesses. It combines on-page optimisation of location and service pages, Google Business Profile management, NAP citation building across UK trade directories, review acquisition, and schema markup. The goal is to rank in the Google Map Pack and organic results for 'plumber near me' and 'boiler repair [city]' queries." } },
-      { "@type": "Question", "name": "How long does plumber SEO take to work?", "acceptedAnswer": { "@type": "Answer", "text": "Local rankings for smaller towns and specific neighbourhoods typically take 3-6 months. Competitive city-wide queries like 'plumber London' take 9-18 months. Long-tail service-plus-location queries (boiler repair Stockport, emergency plumber Cosham) usually rank faster than broad terms because they have lower competition." } },
-      { "@type": "Question", "name": "Do I need SEO if I already have Google Business Profile?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. GBP rules the Map Pack but cannot rank for service-specific or commercial queries below the map. Combining a well-optimised GBP with website SEO captures both Map Pack and organic blue-link traffic — typically 2-3x the lead volume of GBP alone." } },
-      { "@type": "Question", "name": "What is included in your plumber SEO service?", "acceptedAnswer": { "@type": "Answer", "text": "On-page optimisation of location and service landing pages with LocalBusiness JSON-LD schema, NAP citation building across UK directories (Yell, Checkatrade, FreeIndex, TrustATrader, local council directories), full Google Business Profile setup and weekly posting, review acquisition strategy, and ongoing technical SEO monitoring." } },
-      { "@type": "Question", "name": "Is SEO better than Google Ads for plumbers?", "acceptedAnswer": { "@type": "Answer", "text": "Different jobs. Google Ads and Local Services Ads deliver calls immediately but stop the moment budget runs out. SEO takes 3-6 months to ramp but each ranked page generates free clicks indefinitely. Most growing plumbers run both — paid for immediate fill, organic for compounding ROI over 12-24 months." } }
-    ]
+    "mainEntity": faqItems.map(item => ({
+      "@type": "Question",
+      "name": item.question,
+      "acceptedAnswer": { "@type": "Answer", "text": item.answer }
+    }))
   };
 
   return (
@@ -139,6 +146,11 @@ export default function SeoPage() {
                   Get a Free Quote
                 </Link>
               </div>
+            </div>
+
+            <div className="mt-16">
+              <h2 className="text-3xl font-display font-bold text-navy-dark mb-6">Common questions about SEO for plumbers</h2>
+              <FaqAccordion items={faqItems} />
             </div>
 
             <RelatedLinks keys={['home', 'packages', 'cost', 'blogGBP', 'blogRank', 'gas']} />

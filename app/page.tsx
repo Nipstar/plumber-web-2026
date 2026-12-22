@@ -11,8 +11,8 @@ import WhyNewStudio from '@/components/WhyNewStudio';
 import { pageMeta } from '@/lib/seo';
 
 export const metadata = pageMeta({
-  title: 'Web Design for Plumbers | Websites That Win Jobs, From £79/mo',
-  description: 'Web design for UK plumbers that turns searches into booked jobs. Mobile-first, SEO-ready sites from £79/mo, founder-led, no agency waffle. See examples and packages.',
+  title: 'Web Design for Plumbers | Sites That Win Jobs, From £79/mo',
+  description: 'Web design for UK plumbers that turns searches into booked jobs. Mobile-first, SEO-ready sites from £79/mo, founder-led. See our packages.',
   path: '/',
 });
 

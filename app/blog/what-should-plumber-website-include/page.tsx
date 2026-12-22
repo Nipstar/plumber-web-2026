@@ -4,12 +4,13 @@ import SchemaScript from '@/components/SchemaScript';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import AuthorBio, { AUTHOR, authorPersonSchema } from '@/components/AuthorBio';
 import RelatedLinks from '@/components/RelatedLinks';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata = {
-  title: { absolute: 'What Should a Plumber Website Include in 2026?' },
+export const metadata = pageMeta({
+  title: 'What Should a Plumber Website Include in 2026?',
   description: "A contact form is no longer enough. Discover the essential features that turn a plumber website into a lead-generation machine — AI chatbots, Gas Safe trust loops, more.",
-  alternates: { canonical: 'https://www.plumberwebdesign.co.uk/blog/what-should-plumber-website-include/' },
-};
+  path: '/blog/what-should-plumber-website-include/',
+});
 
 export default function BlogPost() {
   const schema = {

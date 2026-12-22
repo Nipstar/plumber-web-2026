@@ -4,12 +4,13 @@ import SchemaScript from '@/components/SchemaScript';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import AuthorBio, { AUTHOR, authorPersonSchema } from '@/components/AuthorBio';
 import RelatedLinks from '@/components/RelatedLinks';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata = {
-  title: { absolute: 'Do Plumbers Need Websites in 2026? | PlumberWebDesign' },
+export const metadata = pageMeta({
+  title: 'Do Plumbers Need Websites in 2026? | PlumberWebDesign',
   description: 'Do plumbers need websites in 2026? Yes — 70% of plumbing searches happen on mobile, and Google Business Profile alone is not enough. Here is why, with data.',
-  alternates: { canonical: 'https://www.plumberwebdesign.co.uk/blog/do-plumbers-need-websites/' },
-};
+  path: '/blog/do-plumbers-need-websites/',
+});
 
 export default function BlogPost() {
   const articleSchema = {

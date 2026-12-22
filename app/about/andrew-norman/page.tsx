@@ -2,13 +2,13 @@ import Link from 'next/link';
 import SchemaScript from '@/components/SchemaScript';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import { AUTHOR } from '@/components/AuthorBio';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata = {
-  title: { absolute: 'Andrew Norman — Founder | PlumberWebDesign.co.uk' },
-  description:
-    'Andrew Norman is the founder of PlumberWebDesign.co.uk. He writes about web design, local SEO, and Google Business Profile for UK plumbers, gas engineers, and bathroom fitters.',
-  alternates: { canonical: AUTHOR.url },
-};
+export const metadata = pageMeta({
+  title: 'Andrew Norman — Founder | PlumberWebDesign.co.uk',
+  description: 'Andrew Norman is the founder of PlumberWebDesign.co.uk. He writes about web design, local SEO, and Google Business Profile for UK plumbers, gas engineers, and bathroom fitters.',
+  path: '/about/andrew-norman/',
+});
 
 const personSchema = {
   '@context': 'https://schema.org',
