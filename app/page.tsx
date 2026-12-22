@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import PricingCard from '@/components/PricingCard';
+import PayOncePanel from '@/components/PayOncePanel';
 import TrustBar from '@/components/TrustBar';
 import FaqAccordion from '@/components/FaqAccordion';
 import SchemaScript from '@/components/SchemaScript';
@@ -432,6 +433,9 @@ export default function Home() {
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h2 className="text-3xl md:text-4xl font-display font-bold text-navy-dark mb-6">Transparent pricing — no hidden costs</h2>
             <p className="text-lg text-slate-blue">All packages include premium cloud hosting and SSL. If you need a new domain, we'll provide it for free. Hosting renews annually after your first year.</p>
+            <a href="#pay-once" className="inline-block mt-6 border-2 border-amber text-navy-dark font-bold px-6 py-3 rounded-full hover:bg-amber transition-colors">
+              Prefer to pay once? Builds from £600 ↓
+            </a>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto items-stretch">
@@ -440,17 +444,14 @@ export default function Home() {
             ))}
           </div>
           
-          <div className="mt-12 text-center space-y-4">
+          <div className="mt-12 text-center">
             <Link href="/plumber-website-design-packages/" className="inline-flex items-center gap-2 font-bold text-navy-dark hover:text-amber transition-colors">
               See full package feature comparison
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
             </Link>
-            <p>
-              <Link href="/plumber-website-design-packages/#one-off-builds" className="text-slate-blue hover:text-amber transition-colors">
-                Prefer to pay once? One-off builds from £600 →
-              </Link>
-            </p>
           </div>
+
+          <PayOncePanel />
         </div>
       </section>
 
